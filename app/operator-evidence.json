@@ -1,0 +1,50 @@
+{
+  "labor": {
+    "title": "東京都財務局 令和8年3月公共工事設計労務単価",
+    "pages": "PDF 1ページ",
+    "url": "https://www.zaimu.metro.tokyo.lg.jp/documents/d/zaimu/8_roumur8",
+    "facts": "東京の設計労務単価は一般世話役34,400円、特殊作業員30,700円、普通作業員27,000円、交通誘導警備員A20,500円／人日。",
+    "rates": [
+      34400,
+      30700,
+      27000
+    ],
+    "trafficRate": 20500
+  },
+  "patch": {
+    "title": "林野庁 施工パッケージ型積算方式等に関する参考資料",
+    "pages": "PDF 35–36ページ、欠損部補修工",
+    "url": "https://www.rinya.maff.go.jp/j/sekou/gijutu/attach/pdf/bugakarisankou-81.pdf",
+    "facts": "日施工量0.3t未満の常温合材の歩掛は1tあたり世話役3.3、特殊3.3、普通4.9人日。舗装版の取壊し・処分は別途。",
+    "laborDaysPerTonne": [
+      3.3,
+      3.3,
+      4.9
+    ],
+    "dailyTonnesExclusive": 0.3,
+    "sundriesRate": 0.01
+  },
+  "material": {
+    "title": "静岡市 令和8年度 常温合材の入札結果",
+    "pages": "PDF 1ページ、BS-602",
+    "url": "https://www.city.shizuoka.lg.jp/documents/58014/bs602.pdf",
+    "facts": "常温合材20kg袋の静岡市の契約決定額は税抜1,370円／袋。東京では参考値。",
+    "bagKg": 20,
+    "bagYen": 1370
+  },
+  "sign": {
+    "title": "岐阜県警察 令和8年度 実施設計単価表",
+    "pages": "PDF 61・63ページ、道路標識編",
+    "url": "https://www.pref.gifu.lg.jp/uploaded/attachment/499389.pdf",
+    "facts": "533mm逆三角形の本標識板18,200円、標識板取付2,150円、撤去1,014円／枚。岐阜県の単価を他地域の参考値として使用。",
+    "plate": 18200,
+    "fit": 2150,
+    "remove": 1014
+  },
+  "duration": {
+    "title": "国土交通省 適切な工期設定の運用について",
+    "pages": "PDF 3ページ、工期の基本的な考え方",
+    "url": "https://www.mlit.go.jp/tec/content/001978992.pdf",
+    "facts": "工期は準備、施工に必要な日数、不稼働日、後片付けを考慮。デモは準備・調達・調整日数を現場作業時間に含めない。"
+  }
+}

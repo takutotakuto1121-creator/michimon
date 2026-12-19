@@ -1,0 +1,61 @@
+.operator-page,.operator-app{height:100dvh;overflow:hidden}
+.operator-app{min-height:100dvh;display:flex;flex-direction:column;background:#fffdf3}
+.operator-top{padding-inline:clamp(14px,3vw,48px)}
+.operator-top .brand img{width:auto;height:42px;max-width:145px;object-fit:contain}
+.operator-main{width:100%;flex:1;min-height:0;display:flex;flex-direction:column;padding:clamp(10px,1.4vw,18px) clamp(14px,3vw,48px) clamp(10px,1.2vw,16px)}
+.operator-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;margin-bottom:10px;flex:none}
+.operator-heading h1{font-size:clamp(24px,3vw,34px);line-height:1.25}
+.operator-heading p{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.operator-columns{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch;gap:18px;flex:1;min-height:0}
+.operator-card{min-width:0;min-height:0;background:var(--white);border:1px solid var(--line);border-radius:15px;padding:clamp(10px,1.2vw,16px);overflow:hidden}
+.operator-map{display:flex;flex-direction:column}
+.operator-section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
+.operator-section-heading h2{font-size:18px}.operator-section-heading span{font-size:13px;color:var(--muted)}
+.operator-map .map-square{width:min(100%,max(280px,calc(100dvh - 310px)));max-height:calc(100dvh - 310px);margin-inline:auto}
+.operator-map .map-pin{font-size:12px;max-width:175px}
+.operator-map .map-credit{margin-top:8px;flex-wrap:wrap}
+.operator-note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:6px}
+.operator-note:empty{display:none}
+.operator-queue{list-style:none;display:grid;gap:6px;margin:0;padding:0}
+.operator-queue button{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;width:100%;text-align:left;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;font-weight:700}
+.operator-queue button[aria-pressed="true"]{background:#fff4c3;border-color:#ac8000}
+.operator-queue small{color:#69501c;font-size:11px;font-weight:700}
+.operator-detail{border-top:1px solid var(--line);margin-top:13px;padding-top:11px}
+.operator-detail h3{font-size:19px}.operator-detail p{font-size:13px;line-height:1.55}
+.operator-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:11px 0}
+.operator-metrics div{background:#fff8dc;padding:9px 10px;border-radius:8px}
+.operator-metrics span,.operator-metrics strong{display:block}.operator-metrics span{font-size:11px}
+.operator-metrics strong{font-size:clamp(15px,1.8vw,23px);line-height:1.35}
+.operator-detail dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 9px;margin:9px 0;font-size:12px}
+.operator-detail dt{font-weight:800}.operator-detail dd{margin:0}
+.operator-detail details{background:#fffdf4;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:9px 0;font-size:12px}
+.operator-detail summary{font-weight:750;cursor:pointer}
+.operator-detail details ul{margin:6px 0 0;padding-left:19px}
+.operator-detail details li+li{margin-top:4px}
+.operator-detail #operator-reply{background:#fff8dc;border-radius:8px;padding:8px 10px;margin-top:8px}
+.operator-app [hidden]{display:none}
+@media(max-width:760px){.operator-columns{grid-template-columns:1fr}.operator-map .map-square{width:min(100%,490px)}}
+@media(max-width:760px){.operator-page,.operator-app{height:auto;overflow:auto}.operator-app{min-height:100dvh}.operator-main{flex:none}.operator-columns{flex:none}}
+@media(min-width:761px) and (max-height:760px){
+  .operator-main{padding-top:8px;padding-bottom:8px}
+  .operator-heading{margin-bottom:6px}
+  .operator-heading h1{font-size:24px}
+  .operator-heading p{font-size:11px}
+  .operator-card{padding:8px 10px}
+  .operator-section-heading{margin-bottom:6px}
+  .operator-section-heading h2{font-size:16px}
+  .operator-queue{gap:4px}
+  .operator-queue button{padding:5px 8px;font-size:12px}
+  .operator-detail{margin-top:7px;padding-top:7px}
+  .operator-detail h3{font-size:16px}
+  .operator-detail p{font-size:11px;line-height:1.35}
+  .operator-metrics{margin:6px 0;gap:6px}
+  .operator-metrics div{padding:6px 8px}
+  .operator-metrics strong{font-size:16px}
+  .operator-detail dl{gap:2px 7px;margin:5px 0;font-size:11px}
+  .operator-detail details{padding:5px 8px;margin:5px 0;font-size:11px}
+  .operator-detail details ul{margin-top:3px}
+  .operator-detail #operator-reply{padding:5px 8px;margin-top:5px}
+  .operator-note{line-height:1.35}
+  .operator-map .map-credit{margin-top:5px}
+}

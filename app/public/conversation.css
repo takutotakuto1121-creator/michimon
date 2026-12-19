@@ -1,0 +1,28 @@
+.result-screen.chatting > :not(#talk-heading,#stage,#talk-panel){display:none}
+.talk-heading,#talk-form,#talk-voice-actions,.talk-mic-button{display:flex;align-items:center;gap:8px}
+.talk-heading{justify-content:space-between}
+.talk-heading h2{font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+.talk-heading button{flex:none;font-size:12px;min-height:32px;padding:6px 9px}
+.result-screen.chatting .stage{height:clamp(126px,24dvh,194px)}
+#talk-panel{min-width:0;display:grid;gap:7px}
+#talk-log{height:clamp(88px,18dvh,150px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:8px 10px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+#talk-log p{width:fit-content;max-width:90%;padding:7px 10px;font-size:13px;line-height:1.5;font-weight:650;overflow-wrap:anywhere;border-radius:12px 12px 12px 3px;background:var(--white);border:1px solid var(--line)}
+#talk-log p+p{margin-top:6px}
+#talk-log p.user{margin-left:auto;background:#ffeb98;border-color:#f6d563;border-radius:12px 12px 3px 12px}
+#talk-status,#talk-notice{color:var(--muted);font-size:11px;line-height:1.45}
+#talk-status{min-height:17px;text-align:center;font-weight:650}
+#talk-status.error{color:#99352e}
+#talk-voice-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.talk-mic-button,#talk-mic-stop{justify-content:center;min-height:44px;border-radius:12px;font-size:15px;font-weight:800}
+.talk-mic-button{border:1px solid #eba13a;background:#ffbb55;color:#362006}
+.talk-mic-button:disabled,#talk-mic-stop:disabled{opacity:.65;cursor:wait}
+.talk-mic-button svg{width:20px;height:20px}
+#talk-mic-stop{background:#b43022;color:white;border:1px solid #942618}
+.talk-input-level{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:8px;color:var(--muted);font-size:11px;font-weight:700}
+.talk-level-track{height:9px;overflow:hidden;border-radius:99px;background:#e6e1d3}
+.talk-level-track>div{height:100%;width:0;border-radius:inherit;background:#42a66c;transition:width 80ms linear}
+#talk-text{min-width:0;flex:1;color:var(--ink);border:1px solid #cfc7ac;border-radius:10px;padding:8px;font-size:16px}
+#talk-send{flex:none}
+.stage.talk-happy::after{content:"✦";position:absolute;inset:6% 6% auto auto;font-size:28px;color:#ffdd45;text-shadow:1px 1px 3px #65420b;pointer-events:none}
+.stage.talk-happy .eye{filter:drop-shadow(0 0 3px #ffec86)}
+@media(max-height:690px){.result-screen.chatting{gap:6px}#talk-panel{gap:5px}.talk-mic-button,#talk-mic-stop{min-height:40px}#talk-log{height:90px}}

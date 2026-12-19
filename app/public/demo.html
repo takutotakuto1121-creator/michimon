@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffaf0"><title>みちもん｜写真登録</title>
+<link rel="preload" href="/assets/michimon-genki.json" as="fetch" crossorigin>
+<link rel="icon" href="assets/michimon-logo.webp"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="registration.css"><link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="conversation.css">
+<script defer src="vendor/lottie_light.min.js"></script><script defer src="animations.js"></script>
+<script defer src="conversation.js"></script>
+<script defer src="registration.js"></script><script type="module" src="discovery-map.mjs"></script><script defer src="guide.js"></script><script defer src="component-guide.js"></script>
+<script defer src="fullscreen.js"></script>
+</head>
+<body class="registration-app">
+<header class="top" data-fid="CMN-HDR-01" data-level="1">
+<a class="brand" href="./index.html"><img class="brand-logo" src="assets/michimon-logo.webp" alt="みちもん"></a>
+<div class="top-actions"><a class="outline-button view-switch" href="/index.html">はじめに</a><button id="component-toggle" class="outline-button" type="button" data-fid="CMN-ID-01">機能ID</button><button id="start-guide" class="primary-button" type="button" data-fid="TR-START-01">使い方ツアー</button><a class="outline-button view-switch" href="/operator.html">事業者用画面に遷移する</a><button id="fullscreen-toggle" class="outline-button" type="button" aria-pressed="false">全画面表示</button></div>
+<span id="fullscreen-status" class="fullscreen-status" role="status" aria-live="polite"></span>
+</header>
+<main class="app-frame">
+<article id="handset" class="handset" aria-label="みちもんのスマホ画面" data-fid="CMN-PHONE-01" data-level="1">
+<header class="phone-heading"><img class="phone-logo" src="assets/michimon-logo.webp" alt="みちもん"></header>
+<nav class="screen-tabs" aria-label="アプリの機能" data-fid="CMN-NAV-01"><button id="photo-tab" type="button" aria-current="page">写真登録</button><button id="map-tab" type="button" data-fid="MAP-TAB-01">地図</button></nav>
+<div class="screen-viewport" id="screen-viewport">
+<section class="screen register-screen" id="register-screen" data-fid="PHO-SCR-01" data-level="1" aria-labelledby="photo-title">
+<div class="screen-heading"><h1 id="photo-title" tabindex="-1">写真登録</h1><p>気になる場所の写真を1枚選んでください。</p></div>
+<label class="upload-zone" id="upload-zone" data-fid="PHO-UPL-01">
+<input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp" aria-label="写真をアップロード">
+<span class="upload-icon" aria-hidden="true">＋</span><strong>写真をアップロード</strong><span>JPEG・PNG・WebP　20 MBまで</span></label>
+<label id="face-option" class="face-option" data-fid="FAC-GEN-01" hidden><input type="checkbox" id="generate-face" aria-describedby="mode-note">写真ごとに目と口を生成する</label>
+<p class="mode-note" id="mode-note">写真は位置情報を除いた画像として処理します。</p>
+<p class="error" id="register-error" role="alert" hidden></p>
+<div class="sample-picker" data-fid="PHO-PICK-01"><h2>サンプル写真で試す</h2>
+<div class="photos" id="photos">
+<button type="button" value="sign" data-fid="PHO-SIGN-01"><img src="assets/stop-sign.jpg" alt=""><span>止まれ標識</span></button>
+<button type="button" value="road" data-fid="PHO-ROAD-01"><img src="assets/road-depression.jpg" alt=""><span>地面のへこみ</span></button>
+</div></div></section>
+<section class="screen pending-screen" id="pending-screen" aria-live="polite" hidden>
+<div class="stage face-preview"><img id="preview" alt=""></div>
+<span class="spinner" aria-hidden="true"></span><h2>写真を確認中</h2><p id="pending-message"></p>
+<button class="outline-button" id="cancel-assessment" type="button">登録に戻る</button></section>
+<section class="screen result-screen" id="result-screen" data-fid="RSL-SCR-01" data-level="1" aria-labelledby="result-title" hidden>
+<div class="screen-heading"><h2 id="result-title" tabindex="-1">判定結果</h2><p id="provider" role="status"></p></div>
+<div class="talk-heading" hidden id="talk-heading"><h2 id="talk-name" tabindex="-1"></h2><button id="talk-back" class="outline-button" type="button">判定に戻る</button></div>
+<div class="stage" id="stage" data-fid="FAC-IMAGE-01"><img id="photo" draggable="false" alt="登録した道路の写真">
+<div id="face" class="face" aria-hidden="true"><div class="eye" id="left-eye"></div><div class="eye" id="right-eye"></div><div id="paired-eyes" class="eye"></div><div id="mouth"></div></div>
+<div class="rank-reveal" id="reveal" aria-hidden="true" hidden><div class="rank-rays"></div><div class="rank-card"><span class="rank-spark" aria-hidden="true">✦</span><strong id="reveal-rank"></strong></div></div></div>
+<p class="speech-card" id="line" data-fid="VOC-LINE-01"></p>
+<button id="talk-open" type="button" class="primary-button" data-fid="TLK-OPEN-01" aria-controls="talk-panel" hidden>チャットする</button>
+<section id="talk-panel" aria-labelledby="talk-name" hidden>
+  <div id="talk-log" role="log" aria-label="会話の履歴" tabindex="0" data-fid="TLK-LOG-01"></div>
+  <p id="talk-status" role="status"></p>
+  <div id="talk-voice-actions">
+  <button id="talk-mic-start" class="talk-mic-button" type="button" data-fid="TLK-MIC-01" aria-describedby="talk-notice">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg>
+    <span>録音開始</span>
+  </button>
+  <button id="talk-mic-stop" class="primary-button" type="button" data-fid="TLK-MIC-02" disabled>録音終了</button>
+  </div>
+  <div id="talk-input-level" class="talk-input-level" role="meter" aria-label="マイク入力音量" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="音声入力なし" hidden>
+    <span>音量</span><div class="talk-level-track"><div id="talk-level-fill"></div></div>
+  </div>
+  <form id="talk-form" data-fid="TLK-TEXT-01">
+    <input id="talk-text" type="text" maxlength="200" aria-label="話しかける言葉" placeholder="文字でも話しかけられます" autocomplete="off" enterkeyhint="send" aria-describedby="talk-notice">
+    <button id="talk-send" class="primary-button" type="submit">送る</button>
+  </form>
+  <p id="talk-notice">録音と会話は OpenAI に送信します。名前や住所は伝えないでください。声は AI の合成音声です。</p>
+</section>
+<div class="result-card" data-fid="RSL-SCORE-01"><div id="rank" class="rank"></div><div><strong id="category-label"></strong><p id="score"></p></div></div>
+<details class="evidence" id="evidence" data-fid="RSL-SRC-01" open><summary>採点の理由と出典</summary><p id="reason"></p><p id="unknown"></p><ul id="sources"></ul></details>
+<p id="record-status" class="record-status" role="status"></p>
+<button id="record-place" type="button" class="primary-button" data-fid="RSL-MAP-01">地図に記録する</button><button id="another-photo" class="outline-button" type="button" data-fid="RSL-NEXT-01">別の写真を登録</button>
+</section>
+<section class="screen map-screen" id="map-screen" data-fid="MAP-SCR-01" data-level="1" aria-labelledby="map-title" hidden>
+<div class="screen-heading"><h2 id="map-title" tabindex="-1">発見マップ</h2><p id="map-address">東京都中央区日本橋小伝馬町16-12</p></div>
+<div class="map-tools"><button id="map-current" type="button" class="outline-button" data-fid="MAP-GEO-01" hidden>現在地を使う</button></div>
+<div class="map-square" id="map-square" data-fid="MAP-VIEW-01">
+  <div id="map-background" class="map-background" aria-hidden="true"></div>
+  <button class="map-select-area" id="map-select-area" type="button" aria-label="地図上で発見場所を指定" hidden></button>
+  <div id="map-pins" class="map-pins"></div>
+  <span id="map-candidate" class="map-candidate" aria-hidden="true" hidden></span>
+</div>
+<p class="map-credit" id="map-source">地図を読み込んでいます</p><div class="map-credit" id="map-credit"></div>
+<p id="map-status" class="map-status" role="status"></p>
+<div class="map-actions" id="map-actions" hidden>
+  <button class="text-button" type="button" id="map-cancel">位置指定をやめる</button>
+  <button class="primary-button" type="button" id="map-confirm" data-fid="MAP-SAVE-01" disabled>ここにピンを立てる</button>
+</div>
+<div class="map-list-heading"><h3>見つけた場所</h3><span id="map-count"></span></div>
+<p class="map-empty" id="map-empty">判定結果の「地図に記録する」からピンを追加できます。</p>
+<ul class="map-list" id="map-list"></ul>
+</section>
+</div>
+</article>
+</main>
+<dialog class="record-location-dialog" id="record-location-dialog" aria-labelledby="record-location-title">
+  <form id="record-location-form">
+    <div class="record-location-heading">
+      <div>
+        <small>地図への記録</small>
+        <h2 id="record-location-title">発見場所の設定</h2>
+      </div>
+      <button class="dialog-close" id="record-location-close" type="button" aria-label="閉じる">×</button>
+    </div>
+    <p class="record-location-name" id="record-location-name"></p>
+    <fieldset class="location-setting">
+      <legend>位置情報</legend>
+      <label>
+        <input type="radio" name="location-source" value="demo" checked>
+        <span>
+          <strong>デモ用サンプルデータを使用</strong>
+          <small>東京都中央区日本橋小伝馬町16-12</small>
+        </span>
+      </label>
+    </fieldset>
+    <p class="record-location-demo">デモでは実際の位置情報を取得せず、このサンプル地点を記録します。</p>
+    <div class="record-location-actions">
+      <button class="text-button" id="record-location-cancel" type="button">キャンセル</button>
+      <button class="primary-button" type="submit">地図に追加</button>
+    </div>
+  </form>
+</dialog>
+<div class="guide-layer" id="guide-layer" hidden>
+<div class="guide-pane"></div><div class="guide-pane"></div><div class="guide-pane"></div><div class="guide-pane"></div><div class="guide-ring" aria-hidden="true"></div>
+<div class="guide-mascot" id="guide-mascot" aria-hidden="true"><div class="guide-avatar" id="guide-avatar"></div><div class="guide-mascot-fallback"></div></div>
+<section class="guide-card" id="guide-card" aria-labelledby="guide-title" data-fid="TR-CARD-01">
+<div class="guide-text" aria-live="polite"><small id="guide-progress"></small><strong id="guide-title"></strong><p id="guide-copy"></p></div>
+<div class="guide-actions"><button id="end-guide" type="button" class="text-button">ツアーを終了</button><button id="guide-reselect" type="button" class="text-button" hidden>選び直す</button><button id="guide-next" type="button" class="primary-button"></button></div>
+</section></div>
+<div class="part-layer" id="part-layer" aria-label="表示中の機能ID" hidden></div><span class="sr-only" id="part-status" role="status"></span>
+</body></html>
