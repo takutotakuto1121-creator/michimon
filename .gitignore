@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+__pycache__/
+.mypy_cache/
+.venv/
+node_modules/
+# make_character.py が作る物
+ai/face/characters/*
+!ai/face/characters/index.html
