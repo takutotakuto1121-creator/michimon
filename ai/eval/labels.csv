@@ -1,0 +1,20 @@
+file,category,ranks,why,credit
+stop_sign_bent.jpg,sign,S/A,止まれの標識が折れ曲がり、文字は読める,AIで生成した画像
+stop_sign_hidden.jpg,sign,S/A,止まれの文字の一部が隠れている,karitsu / CC BY-SA 2.0
+crack_manhole.jpg,road/cover,S/A,マンホールが浮き、横断歩道までひびが続く,Naoki Sato / CC BY-SA 2.0
+hole_with_post.jpg,road,SS/S,車道に深い穴,Infrogmation of New Orleans / CC BY-SA 2.5
+pothole_big.jpg,road,SS/S,車道の真ん中に大きな穴,Uncl3dad / Public domain / https://commons.wikimedia.org/wiki/File:Pothole_Big.jpg
+collapse.jpg,road,SS,道路が陥没している,Роман Рябенко / CC0 / https://commons.wikimedia.org/wiki/File:A_pothole_in_Dilova_Street_in_Kyiv.jpg
+pothole_marking.jpg,road,S,路面表示のそばに大きな穴,"Miguel Tremblay / Public domain / https://commons.wikimedia.org/wiki/File:Pothole_in_Villeray,_Montr%C3%A9al.jpg"
+crack_close.jpg,road,B/C,細いひび,Marek Ślusarczyk (Tupungato) Photo portfolio / CC BY 3.0 / https://commons.wikimedia.org/wiki/File:002_Damaged_road_surface_background_-_cracked_asphalt_blacktop_in_Spain.jpg
+crack_line.jpg,road,B/C,細いひびが数本,Bidgee / CC BY-SA 3.0 / https://commons.wikimedia.org/wiki/File:Cracked_asphalt.jpg
+road_normal.jpg,road/other,なし,傷みのない交差点,Nankou Oronain (as36… / CC BY-SA 3.0 / https://commons.wikimedia.org/wiki/File:%E6%A1%A7%E5%9E%A3%E6%9C%AC%E4%BA%A4%E5%B7%AE%E7%82%B9_Higaimoto_2010.3.23_-_panoramio.jpg
+harbor.jpg,other,保留,道路ではない(港),"Nagono / CC BY-SA 3.0 / https://commons.wikimedia.org/wiki/File:Japan,_%E3%80%92796-8008_Ehime-ken,_Yawatahama-shi,_Kurinoura,_%E7%9C%8C%E9%81%93250%E5%8F%B7%E7%B7%9A_-_panoramio.jpg"
+rocks_block.jpg,rock,SS/S,大きな岩が道をふさぐ,Alex McGregor / CC BY-SA 2.0 / https://commons.wikimedia.org/wiki/File:Moss_Bridge_Road_blocked_by_rockfall_-_geograph.org.uk_-_2720214.jpg
+tree_side.jpg,tree,S/A,倒木が道にかかる,Patrick Mackie / CC BY-SA 2.0 / https://commons.wikimedia.org/wiki/File:Road_blocked_by_fallen_tree_-_geograph.org.uk_-_2927837.jpg
+tree_block.jpg,tree,SS/S,倒木が道をふさぐ,ian shiell / CC BY-SA 2.0 / https://commons.wikimedia.org/wiki/File:Fallen_tree_blocking_forest_road_on_Main_Rig_near_Mollin_-_geograph.org.uk_-_4058392.jpg
+manhole_open.jpg,cover,SS,マンホールのふたが開いている,Asurnipal / CC BY-SA 4.0 / https://commons.wikimedia.org/wiki/File:Hard-manhole-open-01ASD.jpg
+manhole_ok.jpg,cover,なし,傷みのないふた,Bernard Gagnon / CC BY 4.0 / https://commons.wikimedia.org/wiki/File:Manhole_cover_in_Tbilisi.jpg
+street_name.jpg,sign,B/C,道の名前の看板が少し傷んでいる,"Kenneth Allen / CC BY-SA 2.0 / https://commons.wikimedia.org/wiki/File:Damaged_road_sign,_Lissan_-_geograph.org.uk_-_4783819.jpg"
+guardrail.jpg,rail,SS/S,ガードレールが支柱から外れ、下は斜面,"Matthew.kowal / CC BY-SA 4.0 / https://commons.wikimedia.org/wiki/File:Guard_rail_damage_along_Forest_263_Rd_as_a_result_of_the_from_the_Calf_Canyon_Hermits_Peak_Fire,_12_September_2022.jpg"
+blurred.jpg,road/other,保留,強くぼかして、何か分からない,Uncl3dad / Public domain / https://commons.wikimedia.org/wiki/File:Pothole_Big.jpg

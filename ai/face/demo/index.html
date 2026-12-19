@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>みちもん 顔のデモ</title>
+<style>
+body{font-family:sans-serif;margin:0;background:#12302a;color:#fff}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0 0 10px}
+.stage{position:relative;overflow:hidden;border-radius:10px;line-height:0}
+.photo{width:100%}
+.part{position:absolute;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4));will-change:transform}
+.line{font-size:22px;line-height:1.5;min-height:66px;margin:12px 0 4px}
+.stage{cursor:pointer}.note{font-size:14px;color:#c8ded6;margin:6px 0}
+.who{margin:0 0 12px;color:#c8ded6}
+.rank{display:inline-block;background:#f6ce6c;color:#222;border-radius:6px;padding:1px 12px;font-weight:bold}
+button{font-size:17px;padding:11px 18px;margin:0 6px 8px 0;border:0;border-radius:8px;cursor:pointer;background:#fff;color:#12302a}
+button[aria-pressed=true],#talk{background:#f97316;color:#fff}
+</style></head><body><main>
+<h1>みちもん 顔のデモ</h1>
+<div id="tabs"></div>
+<div class="stage" id="stage"></div>
+<p class="line" id="line" aria-live="polite"></p>
+<p class="who"><span class="rank" id="rank"></span> <span id="who"></span></p>
+<button id="talk">話しかける</button><button id="fix">直った!</button><button id="back">最初に戻す</button>
+<p class="note">写真のキャラを触ると反応します。声はAIの合成音声です。</p>
+</main>
+<script src="vendor/lottie_light.min.js"></script>
+<script src="data.js"></script><script src="lottie.js"></script><script src="player.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let face, item;
+function open(next) {
+  if (face) face.close();
+  item = next; face = new MichimonFace($('stage'), item, item.name + '/', MichimonLottie[item.name]);
+  $('rank').textContent = 'ランク ' + item.rank;
+  $('who').textContent = item.target + ' / ' + item.personality;
+  $('line').textContent = '……';
+  for (const b of $('tabs').children) b.setAttribute('aria-pressed', String(b.value === item.name));
+}
+function talk(clip = face.data) { $('line').textContent = '「' + clip.line + '」'; face.speak(clip); }
+let touched = 0;
+function touch() { // 写真を触ると、とっさに反応する。直ったあとは、お礼をもう一度言う
+  const clips = item.tapped || [];
+  talk(face.mood === 'happy' || !clips.length ? face.data : clips[touched++ % clips.length]);
+}
+for (const row of MichimonDemo) {
+  const b = document.createElement('button');
+  b.value = row.name; b.textContent = row.target; b.onclick = () => open(row);
+  $('tabs').append(b);
+}
+$('talk').onclick = () => talk();
+$('stage').onclick = touch;
+$('fix').onclick = () => { face.setMood('happy'); talk(); };
+$('back').onclick = () => open(item);
+open(MichimonDemo[0]);
+</script></body></html>

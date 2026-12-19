@@ -1,0 +1,18 @@
+{
+ "note": "声の高さ(Hz)。gpt-4o-mini-tts に同じ文を指示なしで1回ずつ読ませて測った中央値(2026-12-19)",
+ "pitch": {
+  "onyx": 111,
+  "ash": 127,
+  "fable": 138,
+  "alloy": 151,
+  "echo": 174,
+  "verse": 182,
+  "shimmer": 186,
+  "cedar": 186,
+  "nova": 190,
+  "sage": 229,
+  "marin": 229,
+  "ballad": 235,
+  "coral": 250
+ }
+}

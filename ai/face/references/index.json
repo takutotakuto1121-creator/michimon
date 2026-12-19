@@ -1,0 +1,26 @@
+[
+ {
+  "name": "stop_sign_bent",
+  "category": "sign"
+ },
+ {
+  "name": "new_crack_patch",
+  "category": "road"
+ },
+ {
+  "name": "new_rockfall",
+  "category": "rock"
+ },
+ {
+  "name": "tree_block",
+  "category": "tree"
+ },
+ {
+  "name": "guardrail",
+  "category": "rail"
+ },
+ {
+  "name": "manhole_open",
+  "category": "cover"
+ }
+]

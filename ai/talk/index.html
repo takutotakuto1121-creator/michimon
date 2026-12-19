@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>みちもんと話す</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:sans-serif;margin:0;background:#12302a;color:#fff}
+main{max-width:1100px;margin:0 auto;padding:14px;display:grid;gap:14px;grid-template-columns:minmax(0,3fr) minmax(260px,2fr)}
+header{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+h1{font-size:20px;margin:0 10px 0 0}
+/* 話すボタンが画面からはみ出さないよう、写真を画面の高さに合わせる */
+.stage{position:relative;overflow:hidden;border-radius:10px;line-height:0;margin:0 auto;width:min(100%,max(260px,calc((100vh - 270px)*1.333)))}
+.photo{width:100%}
+.part{position:absolute;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4));will-change:transform}
+.line{text-align:center;font-size:24px;line-height:1.5;min-height:72px;margin:10px 0}
+button{font-size:17px;padding:11px 18px;border:0;border-radius:8px;cursor:pointer;background:#fff;color:#12302a}
+button[aria-pressed=true]{background:#f97316;color:#fff}
+button:disabled{opacity:.5;cursor:default}
+#start{display:block;width:100%;font-size:22px;padding:20px;background:#f97316;color:#fff}
+[hidden]{display:none!important}
+#mic{width:100%;font-size:22px;padding:20px;background:#f97316;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+#mic.on{background:#dc2626}
+.log{background:#0c231e;border-radius:10px;padding:12px;height:min(52vh,460px);overflow:auto}
+.log p{margin:0 0 10px;line-height:1.5}.log .user{text-align:right;color:#f6ce6c}
+form{display:flex;gap:8px;margin-top:10px}
+input{flex:1;min-width:0;font-size:16px;padding:10px;border:0;border-radius:8px}
+.note{font-size:14px;color:#c8ded6;margin:8px 0 0}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+</style></head><body><main>
+<header><h1>みちもんと話す</h1><span id="tabs"></span></header>
+<section>
+  <div class="stage" id="stage"></div>
+  <p class="line" id="line" aria-live="polite"></p>
+  <button id="start">はじめる</button>
+  <button id="mic" hidden>押している間、話しかける</button>
+</section>
+<section>
+  <div class="log" id="log"></div>
+  <form id="form"><input id="text" maxlength="200" placeholder="文字でも話しかけられます" aria-label="話しかける言葉"><button>送る</button></form>
+  <p class="note" id="state" role="status"></p>
+  <p class="note">声はAIの合成音声です。話した声は、文字にするためOpenAIに送られ、このアプリには保存しません。名前や住所は話さないでください。</p>
+</section>
+</main>
+<script src="/demo/vendor/lottie_light.min.js"></script>
+<script src="/demo/data.js"></script><script src="/demo/lottie.js"></script><script src="/demo/player.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let face, item, history = [], turn = 0, stream, recorder, pressed = false;
+const state = text => { $('state').textContent = text; };
+function add(who, text) {
+  const p = document.createElement('p'); p.className = who;
+  p.textContent = text; $('log').append(p); $('log').scrollTop = $('log').scrollHeight;
+  history.push({ who, text });
+}
+function choose(next) {
+  turn++; if (face) face.close();
+  item = next; history = []; $('log').replaceChildren(); state('');
+  face = new MichimonFace($('stage'), item, '/demo/' + item.name + '/', MichimonLottie[item.name]);
+  $('line').textContent = '……'; $('start').hidden = false; $('mic').hidden = true;
+  for (const b of $('tabs').children) b.setAttribute('aria-pressed', String(b.value === item.name));
+}
+async function post(path, body) {
+  const form = body instanceof FormData;
+  const reply = await fetch(path, { method: 'POST', body: form ? body : JSON.stringify(body),
+    headers: form ? {} : { 'Content-Type': 'application/json' } });
+  if (!reply.ok) throw new Error((await reply.json().catch(() => ({}))).detail || 'うまくいきませんでした');
+  return reply.json();
+}
+async function answer(text) {
+  const mine = ++turn, name = item.name, before = history.slice(-12);
+  face.stop(); add('user', text); state('考えています……');
+  try {
+    const said = await post('/api/answer', { name, text, history: before });
+    if (mine !== turn) return; // 次の話が始まっていたら、古い返事は捨てる
+    if (face.mood !== said.mood) face.setMood(said.mood);
+    $('line').textContent = '「' + said.show + '」'; add('assistant', said.show); state('');
+    let clip;
+    try { clip = await post('/api/voice', { name, ...said }); }
+    catch { clip = { line: said.show, speech: said.speech, audio: '', shapes: [1, 2, 1, 0, 2, 1, 0] }; }
+    if (mine === turn) face.speak(clip);
+  } catch (error) { if (mine === turn) state(error.message + '。もう一度話しかけてください'); }
+}
+async function openMic() {
+  if (!stream) stream = await navigator.mediaDevices.getUserMedia(
+    { audio: { echoCancellation: true, noiseSuppression: true } });
+}
+$('start').onclick = async () => {
+  $('start').hidden = true; $('mic').hidden = false;
+  $('line').textContent = '「' + face.data.line + '」'; add('assistant', face.data.line); face.speak();
+  if (stream) return;
+  $('mic').disabled = true; $('mic').textContent = 'マイクを準備しています……';
+  try {
+    await openMic();
+    $('mic').disabled = false; $('mic').textContent = '押している間、話しかける';
+  } catch { $('mic').textContent = 'マイクが使えません'; state('右の欄に文字で話しかけてください'); }
+};
+function listen() {
+  if (pressed || $('mic').hidden || $('mic').disabled || !stream) return;
+  pressed = true; turn++; face.stop();
+  const parts = [], began = performance.now(), mine = turn;
+  recorder = new MediaRecorder(stream);
+  recorder.ondataavailable = e => parts.push(e.data);
+  recorder.onstop = async () => {
+    if (performance.now() - began < 400) { state('話している間、ボタンを押し続けてください'); return; }
+    state('聞き取っています……');
+    const form = new FormData(); form.append('audio', new Blob(parts, { type: recorder.mimeType }));
+    try {
+      const { text } = await post('/api/hear?name=' + item.name, form);
+      if (mine !== turn) return;
+      if (text) await answer(text); else state('聞こえませんでした。もう一度お願いします');
+    } catch (error) { if (mine === turn) state(error.message + '。もう一度お願いします'); }
+  };
+  recorder.start(); $('mic').classList.add('on'); $('mic').textContent = '聞いています(離すと送る)'; state('');
+}
+function finish() {
+  if (!pressed) return;
+  pressed = false; recorder.stop();
+  $('mic').classList.remove('on'); $('mic').textContent = '押している間、話しかける';
+}
+$('mic').onpointerdown = e => { e.preventDefault(); $('mic').setPointerCapture(e.pointerId); listen(); };
+$('mic').onpointerup = $('mic').onpointercancel = finish;
+addEventListener('keydown', e => {
+  if (e.code !== 'Space' || e.target.matches('input')) return;
+  if (!$('mic').hidden) { e.preventDefault(); if (!e.repeat) listen(); }
+});
+addEventListener('keyup', e => { if (e.code === 'Space') finish(); });
+addEventListener('blur', finish);
+$('form').onsubmit = e => {
+  e.preventDefault(); const text = $('text').value.trim(); if (!text) return;
+  $('text').value = ''; $('start').hidden = true; $('mic').hidden = !stream; answer(text);
+};
+for (const row of MichimonDemo) {
+  const b = document.createElement('button'); b.value = row.name; b.textContent = row.target;
+  b.onclick = () => choose(row); $('tabs').append(b, ' ');
+}
+choose(MichimonDemo[0]);
+</script></body></html>

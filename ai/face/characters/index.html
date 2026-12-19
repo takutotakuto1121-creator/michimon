@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>みちもん 新しく作ったキャラ</title>
+<style>
+body{font-family:sans-serif;margin:0;background:#f4f4f1;color:#222}
+h1{font-size:20px;margin:16px 20px 0}
+main{display:grid;gap:16px;padding:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr))}
+article{background:#fff;border:1px solid #ccc;border-radius:8px;padding:14px}
+h2{font-size:16px;margin:0 0 10px}
+.stage{position:relative;overflow:hidden;line-height:0}
+.photo{width:100%}
+.part{position:absolute;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.line{font-weight:bold;margin:10px 0 4px}.who{font-size:13px;margin:0;color:#555}
+</style></head><body><h1>みちもん 新しく作ったキャラ</h1><main id="list"></main>
+<script src="../demo/vendor/lottie_light.min.js"></script><script src="data.js"></script>
+<script src="lottie.js"></script><script src="../demo/player.js"></script>
+<script>
+const MOVES = [0, 1, 2, 1, 2, 0, 1, 2, 0, 0]; // 声がないので、決まった順に口を動かす
+const faces = MichimonCharacters.map(row => {
+  const add = (parent, tag, name, text) => {
+    const e = document.createElement(tag); e.className = name; e.textContent = text;
+    parent.append(e); return e;
+  };
+  const card = add(document.getElementById('list'), 'article', '', '');
+  add(card, 'h2', '', row.rank + ' ' + row.target);
+  const stage = add(card, 'div', 'stage', '');
+  add(card, 'p', 'line', '「' + row.line + '」');
+  add(card, 'p', 'who', row.emotion + ' / ' + row.personality);
+  const item = { target: row.target, photo: row.file, normal: { layout: row.layout } };
+  const stem = row.file.replace(/\.[^.]+$/, '');
+  return new MichimonFace(stage, item, '../../test/photos/', MichimonLottie[stem]);
+});
+let step = 0;
+setInterval(() => {
+  step++;
+  for (const face of faces) if (!face.calm) face.show(MOVES[step % MOVES.length]);
+}, 140);
+</script></body></html>

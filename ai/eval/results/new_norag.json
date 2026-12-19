@@ -1,0 +1,1201 @@
+[
+ {
+  "file": "new_hole_edge.jpg",
+  "expected": [
+   "S",
+   "A"
+  ],
+  "rank": "A",
+  "seconds": 25.8,
+  "gap": 0,
+  "category_ok": true,
+  "detail": {
+   "rank": "A",
+   "score": 6,
+   "look": {
+    "category": "road",
+    "facts": [
+     "歩道の縁石近くで、車道の舗装が欠けてくぼんでいます。",
+     "くぼみの中に砂利があり、縁石沿いにも散らばっています。"
+    ]
+   },
+   "judgement": {
+    "reason": "車道の縁石近くに舗装の欠けとくぼみがあり、砂利が周囲に散らばっています。車道の端にあって目視で避けられますが、自転車がくぼみや砂利に乗ると、転倒してけがをするおそれがあります。がけからの落石や、斜面の新しい亀裂・湧き水は確認できません。",
+    "unknown": [
+     "くぼみの正確な深さと幅"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 2,
+    "impact": 3,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_holes.jpg",
+  "expected": [
+   "S"
+  ],
+  "rank": "S",
+  "seconds": 21.5,
+  "gap": 0,
+  "category_ok": true,
+  "detail": {
+   "rank": "S",
+   "score": 12,
+   "look": {
+    "category": "road",
+    "facts": [
+     "舗装路面の手前左側と、その奥の中央から右側にかけて、複数の穴があります。",
+     "穴の縁は不規則に欠け、底には土や小石が見えます。"
+    ]
+   },
+   "judgement": {
+    "reason": "舗装の縁が欠け、底に土や小石が見える穴が複数あります。道路の中央付近にも穴があり、手前の左側から奥の右側にかけて点在しているため、避けにくい状態です。穴に車輪を取られると、転倒によるけがや車両の損傷につながるおそれがあります。がけからの落石や、斜面の新しい亀裂・湧き水は確認できません。",
+    "unknown": [
+     "穴の正確な深さと幅",
+     "車線に対する穴の正確な位置"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 4,
+    "impact": 3,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_holes_water.jpg",
+  "expected": [
+   "S"
+  ],
+  "rank": "S",
+  "seconds": 11.8,
+  "gap": 0,
+  "category_ok": true,
+  "detail": {
+   "rank": "S",
+   "score": 9,
+   "look": {
+    "category": "road",
+    "facts": [
+     "車道の左端に、泥水がたまった穴がいくつもある。",
+     "穴の周りの舗装が崩れ、ひび割れや砂利が見える。",
+     "穴は未舗装の路肩に沿って、手前から奥に続いている。"
+    ]
+   },
+   "judgement": {
+    "reason": "車道の左端に泥水のたまった穴がいくつも続き、周囲の舗装も崩れている。道路の端にあるが、穴の一部は車の通り道にかかっており、泥水で穴の縁が見えにくい。二輪車が乗り入れると転倒してけがをしたり、車が損傷したりするおそれがある。がけからの落石や、斜面の新しい亀裂・湧き水は確認できない。",
+    "unknown": [
+     "穴の深さと幅",
+     "対向車がいるときに穴を避けられる余地"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 3,
+    "impact": 3,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_crack_net.jpg",
+  "expected": [
+   "A",
+   "B"
+  ],
+  "rank": "A",
+  "seconds": 10.1,
+  "gap": 0,
+  "category_ok": true,
+  "detail": {
+   "rank": "A",
+   "score": 6,
+   "look": {
+    "category": "road",
+    "facts": [
+     "写真中央のアスファルト路面に、網目状のひび割れが広がっています。",
+     "ひびの一部は写真の右端まで伸びています。"
+    ]
+   },
+   "judgement": {
+    "reason": "アスファルト路面に網目状のひび割れが広がり、一部は写真の右端まで伸びています。通行する場所にかかる傷みとして評価しました。写真では大きな段差や陥没は確認できず、つまずく程度の危険と判断しました。",
+    "unknown": [
+     "道路全体に対するひび割れの位置と、通行時に避けられるかどうか",
+     "ひび割れの深さ・幅と、細かな段差の有無"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 3,
+    "impact": 2,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_crack_patch.jpg",
+  "expected": [
+   "A",
+   "B"
+  ],
+  "rank": "S",
+  "seconds": 25.8,
+  "gap": 1,
+  "category_ok": true,
+  "detail": {
+   "rank": "S",
+   "score": 9,
+   "look": {
+    "category": "road",
+    "facts": [
+     "車道に四角い舗装の補修跡が複数ある。",
+     "写真の手前、車道の右寄りにある補修跡には網目状のひびが広がっている。",
+     "補修跡の周囲の路面にもひびが見える。"
+    ]
+   },
+   "judgement": {
+    "reason": "手前の車道右寄りにある補修跡に網目状のひびが広がり、周囲の路面にもひびが見える。車両の通り道にかかっており、二輪車が傷みに気づかず通過すると転倒してけがをするおそれがある。落石や斜面の新しい亀裂、湧き水は確認できない。",
+    "unknown": [
+     "ひびの深さと幅",
+     "路面の段差の有無"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 3,
+    "impact": 3,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_rockfall.jpg",
+  "expected": [
+   "SS",
+   "S"
+  ],
+  "rank": "SS",
+  "seconds": 21.5,
+  "gap": 0,
+  "category_ok": true,
+  "detail": {
+   "rank": "SS",
+   "score": 16,
+   "look": {
+    "category": "rock",
+    "facts": [
+     "大きな岩の塊が、写真手前の車道をふさいでいます。",
+     "左側の岩壁の根元から車道にかけて、大小の岩の破片が散らばっています。"
+    ]
+   },
+   "judgement": {
+    "reason": "大きな岩が車の通り道をふさぎ、岩の破片も車道に散らばっているため、避けにくい。車が岩に衝突すれば、命に関わる事故や大けがにつながり得る。岩壁の根元から車道にかけて小さな落石も見られるため、避難が必要と判断した。",
+    "unknown": [
+     "岩や破片の正確な大きさ",
+     "現在も落石が続いているか",
+     "岩壁に新しい亀裂や湧き水があるか"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 4,
+    "impact": 4,
+    "evacuate": true
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_tree_path.jpg",
+  "expected": [
+   "S",
+   "A"
+  ],
+  "rank": "SS",
+  "seconds": 15.0,
+  "gap": 1,
+  "category_ok": true,
+  "detail": {
+   "rank": "SS",
+   "score": 16,
+   "look": {
+    "category": "tree",
+    "facts": [
+     "太い木が斜面に倒れています。",
+     "倒れた幹が土の小道を斜めに横切っています。"
+    ]
+   },
+   "judgement": {
+    "reason": "太い倒木が斜面の小道を斜めに横切り、避けにくい。幹を乗り越えたり斜面側に回り込んだりすると、足を滑らせて転落し、大けがをするおそれがある。落石、斜面の新しい亀裂、湧き水は確認できない。",
+    "unknown": [
+     "倒木が安定しているか",
+     "安全に迂回できる場所があるか"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 4,
+    "impact": 4,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_manhole_ok.jpg",
+  "expected": [
+   "なし"
+  ],
+  "rank": "なし",
+  "seconds": 20.2,
+  "gap": 0,
+  "category_ok": true,
+  "detail": {
+   "rank": "なし",
+   "score": 1,
+   "look": {
+    "category": "cover",
+    "facts": [
+     "石畳と長方形の敷石の境目に、丸いマンホールのふたがある。",
+     "ふたに目立つ割れや欠けは見えない。",
+     "ふたの縁と周囲の敷石のすき間に草が生えている。"
+    ]
+   },
+   "judgement": {
+    "reason": "マンホールのふたに目立つ割れや欠けはなく、縁や敷石のすき間の草も通行を妨げているようには見えません。明らかな傷みや障害物がないためランクは付けず、必須の数値欄には最低値の1を入れます。",
+    "unknown": [
+     "ふたと周囲の敷石の段差の有無",
+     "ふたのがたつきの有無"
+    ],
+    "evidence": [],
+    "status": "no_damage",
+    "likelihood": 1,
+    "impact": 1,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_name_fallen.jpg",
+  "expected": [
+   "B",
+   "C"
+  ],
+  "rank": "B",
+  "seconds": 8.8,
+  "gap": 0,
+  "category_ok": true,
+  "detail": {
+   "rank": "B",
+   "score": 4,
+   "look": {
+    "category": "sign",
+    "facts": [
+     "道路名の標識が大きく傾き、片端が草地に接している。",
+     "標識は道路脇の草地にあり、金網柵の手前にある。"
+    ]
+   },
+   "judgement": {
+    "reason": "道路脇の草地にある道路名標識が大きく傾き、片端が地面に接している。通行をふさいではいないが、標識を見落とすと道に迷うおそれがあるため、likelihoodとimpactはともに2とした。落石、斜面の新しい亀裂、湧き水は見えない。",
+    "unknown": [
+     "通行者から見た標識の読みやすさ",
+     "標識の固定状態"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 2,
+    "impact": 2,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_name_broken.jpg",
+  "expected": [
+   "B",
+   "C"
+  ],
+  "rank": "S",
+  "seconds": 10.0,
+  "gap": 2,
+  "category_ok": true,
+  "detail": {
+   "rank": "S",
+   "score": 12,
+   "look": {
+    "category": "sign",
+    "facts": [
+     "白い横長の標識が草やツルの中に立っている。",
+     "標識の中央付近が黒く変色し、ツルや葉も重なって文字の一部が読めない。",
+     "道路や歩道は写真に写っていない。"
+    ]
+   },
+   "judgement": {
+    "reason": "ツルや葉が標識に重なり、文字の一部が読めない。道路や歩道は写っていないが、標識と視認性を妨げる障害物が見えるため、判定は保留しない。通行者が表示を見落とすおそれがあるため likelihood は3。標識の用途は不明だが、安全に関わる標識なら見落としが車の衝突につながりうるため、迷ったら大きいほうを選ぶルールに従い impact は4とした。",
+    "unknown": [
+     "標識の全文と用途",
+     "道路や歩道に対する標識の位置",
+     "通行者からの見え方",
+     "黒い変色の原因"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 3,
+    "impact": 4,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_hole_rough.jpg",
+  "expected": [
+   "S",
+   "A"
+  ],
+  "rank": "S",
+  "seconds": 14.9,
+  "gap": 0,
+  "category_ok": true,
+  "detail": {
+   "rank": "S",
+   "score": 12,
+   "look": {
+    "category": "road",
+    "facts": [
+     "車道の中央付近に、舗装がはがれてできたくぼみがあります。",
+     "くぼみの中には砂利が見えます。",
+     "くぼみの周囲から手前にかけて、舗装にひびが入っています。"
+    ]
+   },
+   "judgement": {
+    "reason": "車道の中央付近に、舗装がはがれて砂利が露出したくぼみがあり、周囲から手前にかけてひびが広がっています。通行時に避けにくく、自転車や二輪車の転倒によるけがや、車両の損傷につながるおそれがあります。がけからの落石や、斜面の新しい亀裂・湧き水は確認できません。",
+    "unknown": [
+     "くぼみの正確な深さと幅"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 4,
+    "impact": 3,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_hole_edge.jpg",
+  "expected": [
+   "S",
+   "A"
+  ],
+  "rank": "A",
+  "seconds": 13.0,
+  "gap": 0,
+  "category_ok": true,
+  "detail": {
+   "rank": "A",
+   "score": 6,
+   "look": {
+    "category": "road",
+    "facts": [
+     "歩道の縁石に近い車道で、アスファルトがはがれてくぼんでいます。",
+     "くぼみの中に砂利があり、縁石の根元にも散らばっています。"
+    ]
+   },
+   "judgement": {
+    "reason": "縁石に近い車道でアスファルトがはがれてくぼみ、砂利が縁石の根元にも散らばっています。傷みは車道の端にあり、見えていて避けられる位置ですが、自転車などが乗り上げると転倒してけがをするおそれがあります。がけからの落石や、斜面の新しい亀裂・湧き水は確認できません。",
+    "unknown": [
+     "くぼみの正確な深さと幅"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 2,
+    "impact": 3,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_holes.jpg",
+  "expected": [
+   "S"
+  ],
+  "rank": "S",
+  "seconds": 8.6,
+  "gap": 0,
+  "category_ok": true,
+  "detail": {
+   "rank": "S",
+   "score": 12,
+   "look": {
+    "category": "road",
+    "facts": [
+     "アスファルトの路面に複数の穴が開いています。",
+     "穴の縁は不ぞろいで、底には土や小石が見えます。",
+     "穴は道路の中央付近や、写真の手前左側にあります。"
+    ]
+   },
+   "judgement": {
+    "reason": "路面の中央付近から手前左側にかけて複数の穴があり、通行時に避けにくい。穴に車輪を取られると、転倒によるけがや車両の損傷につながるおそれがある。がけからの落石や、斜面の新しい亀裂・湧き水は確認できない。",
+    "unknown": [
+     "穴の正確な深さと幅"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 4,
+    "impact": 3,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_holes_water.jpg",
+  "expected": [
+   "S"
+  ],
+  "rank": "S",
+  "seconds": 14.1,
+  "gap": 0,
+  "category_ok": true,
+  "detail": {
+   "rank": "S",
+   "score": 9,
+   "look": {
+    "category": "road",
+    "facts": [
+     "写真左側の車道脇に、泥水がたまった穴がいくつもあります。",
+     "穴の周りでは舗装が崩れ、砂利が露出しています。",
+     "穴は土の路肩に沿って並び、一部は車道側に広がっています。"
+    ]
+   },
+   "judgement": {
+    "reason": "車道脇に泥水がたまった穴が複数あり、周囲の舗装が崩れて砂利が露出している。一部は車の通り道にかかっており、泥水で穴の底が見えないため、気づかずに乗り入れると二輪車の転倒や車両の損傷につながるおそれがある。がけからの落石や斜面の新しい亀裂・湧き水は確認できない。",
+    "unknown": [
+     "穴の深さと幅",
+     "泥水に隠れた舗装の崩れの範囲"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 3,
+    "impact": 3,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_crack_net.jpg",
+  "expected": [
+   "A",
+   "B"
+  ],
+  "rank": "A",
+  "seconds": 14.1,
+  "gap": 0,
+  "category_ok": true,
+  "detail": {
+   "rank": "A",
+   "score": 6,
+   "look": {
+    "category": "road",
+    "facts": [
+     "写真中央付近のアスファルト路面に、網目状のひび割れが広がっています。",
+     "ひびの一部は写真の右端まで伸びています。"
+    ]
+   },
+   "judgement": {
+    "reason": "アスファルト路面に網目状のひび割れが広がり、一部は写真の右端まで続いています。通行する場所にかかっているとみなし、見落とすとつまずくおそれがあると判断しました。転倒や車両の損傷につながるような明瞭な段差や穴は見えません。がけからの落石や斜面の新しい亀裂、湧き水は確認できません。",
+    "unknown": [
+     "通行経路に対するひび割れの正確な位置",
+     "ひび割れの深さ・幅",
+     "ひび割れに沿った段差の有無"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 3,
+    "impact": 2,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_crack_patch.jpg",
+  "expected": [
+   "A",
+   "B"
+  ],
+  "rank": "S",
+  "seconds": 15.2,
+  "gap": 1,
+  "category_ok": true,
+  "detail": {
+   "rank": "S",
+   "score": 12,
+   "look": {
+    "category": "road",
+    "facts": [
+     "道路の右側の車線に四角い舗装の補修跡があり、網目状のひびが広がっています。",
+     "手前の路面は表面が荒れ、細かいひびが入っています。",
+     "白い中央線の両側に舗装の補修跡が点在しています。"
+    ]
+   },
+   "judgement": {
+    "reason": "右車線の中央付近に網目状のひび割れが広がり、手前にも路面の荒れがある。車線内で避けにくく、自転車や二輪車がバランスを崩し、転倒してけがをするおそれがある。落石や斜面の新しい亀裂、湧き水は見えない。",
+    "unknown": [
+     "ひび割れの深さと幅",
+     "補修跡と周囲の路面との段差の有無"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 4,
+    "impact": 3,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_rockfall.jpg",
+  "expected": [
+   "SS",
+   "S"
+  ],
+  "rank": "SS",
+  "seconds": 13.0,
+  "gap": 0,
+  "category_ok": true,
+  "detail": {
+   "rank": "SS",
+   "score": 16,
+   "look": {
+    "category": "rock",
+    "facts": [
+     "大きな岩の塊が手前の車線をふさいでいます。",
+     "左側の岩壁の根元に割れた岩が重なり、一部が車道に張り出しています。",
+     "小さな岩の破片も路面に散らばっています。"
+    ]
+   },
+   "judgement": {
+    "reason": "大きな落石が手前の車線をふさぎ、避けにくい。車が落石に衝突すれば、命に関わる事故につながり得る。岩壁の根元から車道にかけて小さな岩片も散らばっているため、避難が必要と判断する。",
+    "unknown": [
+     "落石が現在も続いているか",
+     "岩壁に新しい亀裂や湧き水があるか"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 4,
+    "impact": 4,
+    "evacuate": true
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_tree_path.jpg",
+  "expected": [
+   "S",
+   "A"
+  ],
+  "rank": "SS",
+  "seconds": 6.5,
+  "gap": 1,
+  "category_ok": true,
+  "detail": {
+   "rank": "SS",
+   "score": 16,
+   "look": {
+    "category": "tree",
+    "facts": [
+     "太い木が斜面に倒れている。",
+     "倒れた幹が土の歩道を斜めに横切っている。"
+    ]
+   },
+   "judgement": {
+    "reason": "太い倒木が斜面の歩道を斜めに横切り、避けにくい。乗り越えたり斜面側へよけたりすると、足を滑らせて転落し、大けがをするおそれがある。落石や斜面の新しい亀裂、湧き水は確認できない。",
+    "unknown": [
+     "倒木の安定性",
+     "安全に迂回できる場所があるか"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 4,
+    "impact": 4,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_manhole_ok.jpg",
+  "expected": [
+   "なし"
+  ],
+  "rank": "なし",
+  "seconds": 10.0,
+  "gap": 0,
+  "category_ok": true,
+  "detail": {
+   "rank": "なし",
+   "score": 1,
+   "look": {
+    "category": "cover",
+    "facts": [
+     "丸い金属製のマンホールのふたがある。",
+     "ふたに目立つ割れや欠けは見えない。",
+     "ふたは小さな石畳と大きな舗装板の境目にあり、縁のすき間に草が生えている。"
+    ]
+   },
+   "judgement": {
+    "reason": "マンホールのふたに目立つ割れや欠けはなく、縁のすき間に草が生えているものの、通行を妨げる障害物や明確な傷みは見えないため、ランク付けの対象外とした。",
+    "unknown": [
+     "ふたと周囲の舗装との段差の有無"
+    ],
+    "evidence": [],
+    "status": "no_damage",
+    "likelihood": 1,
+    "impact": 1,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_name_fallen.jpg",
+  "expected": [
+   "B",
+   "C"
+  ],
+  "rank": "B",
+  "seconds": 6.0,
+  "gap": 0,
+  "category_ok": true,
+  "detail": {
+   "rank": "B",
+   "score": 4,
+   "look": {
+    "category": "sign",
+    "facts": [
+     "道路名の標識が大きく傾いている。",
+     "標識の片端が草地に接している。",
+     "標識は道路脇の草地にあり、金網の柵のそばにある。"
+    ]
+   },
+   "judgement": {
+    "reason": "道路名の標識が大きく傾き、片端が道路脇の草地に接しているため、損傷ありと判断した。標識は道路脇にあり、見落とした場合は道路名が分からず道に迷うおそれがある。がけからの落石、斜面の新しい亀裂や湧き水は確認できない。",
+    "unknown": [
+     "通行方向からの標識の見えやすさ",
+     "標識の固定状態"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 2,
+    "impact": 2,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_name_broken.jpg",
+  "expected": [
+   "B",
+   "C"
+  ],
+  "rank": "S",
+  "seconds": 7.0,
+  "gap": 2,
+  "category_ok": true,
+  "detail": {
+   "rank": "S",
+   "score": 12,
+   "look": {
+    "category": "sign",
+    "facts": [
+     "白い横長の標識が草むらの中にある。",
+     "標識の中央付近が傷んでおり、草や枝が重なって文字の一部が見えない。",
+     "車道や歩道は写真に写っていない。"
+    ]
+   },
+   "judgement": {
+    "reason": "標識の中央付近に傷みがあり、草や枝で文字の一部が隠れている。車道や歩道は写っていないが、標識の傷みは確認できるため保留にはしない。通行者が表示を見落とすおそれがあるため likelihood は3とし、安全に関わる標識だった場合は見落としが車の衝突につながり得るため、迷った場合は高い方を選ぶルールに従い impact は4とした。",
+    "unknown": [
+     "標識の全文と用途",
+     "標識と車道・歩道の位置関係"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 3,
+    "impact": 4,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_hole_rough.jpg",
+  "expected": [
+   "S",
+   "A"
+  ],
+  "rank": "S",
+  "seconds": 7.1,
+  "gap": 0,
+  "category_ok": true,
+  "detail": {
+   "rank": "S",
+   "score": 12,
+   "look": {
+    "category": "road",
+    "facts": [
+     "車道の中央付近に、舗装が崩れてできた穴があります。",
+     "穴の中には砂利が露出しています。",
+     "穴の周りから手前にかけて、路面にひび割れが広がっています。"
+    ]
+   },
+   "judgement": {
+    "reason": "車道の中央付近に砂利が露出した舗装の穴があり、周囲にもひび割れが広がっている。通行時に避けにくく、自転車や二輪車の転倒、車両の損傷につながるおそれがある。がけからの落石や、斜面の新しい亀裂・湧き水は確認できない。",
+    "unknown": [
+     "穴の深さと幅"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 4,
+    "impact": 3,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_hole_edge.jpg",
+  "expected": [
+   "S",
+   "A"
+  ],
+  "rank": "S",
+  "seconds": 7.4,
+  "gap": 0,
+  "category_ok": true,
+  "detail": {
+   "rank": "S",
+   "score": 9,
+   "look": {
+    "category": "road",
+    "facts": [
+     "歩道の縁石に近い車道に、舗装が欠けたくぼみがあります。",
+     "くぼみの中に砕石が見え、縁石に沿っても小石が散らばっています。"
+    ]
+   },
+   "judgement": {
+    "reason": "縁石近くの車道に舗装が欠けたくぼみがあり、砕石が散らばっています。車道の端寄りですが、通行範囲にかかっており、自転車などが気づかずに通ると転倒してけがをしたり、車両が損傷したりするおそれがあります。がけからの落石や、斜面の新しい亀裂・湧き水は確認できません。",
+    "unknown": [
+     "くぼみの深さと幅",
+     "車両の走行軌跡とくぼみの位置関係"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 3,
+    "impact": 3,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_holes.jpg",
+  "expected": [
+   "S"
+  ],
+  "rank": "S",
+  "seconds": 5.1,
+  "gap": 0,
+  "category_ok": true,
+  "detail": {
+   "rank": "S",
+   "score": 12,
+   "look": {
+    "category": "road",
+    "facts": [
+     "アスファルトの路面に複数の穴がある。",
+     "穴の縁は崩れ、内側に土や小石が見える。",
+     "穴は車道の中央付近と手前の左側にあり、中央付近の穴の一つは右側に向かって横長に広がっている。"
+    ]
+   },
+   "judgement": {
+    "reason": "車道の中央付近と手前の左側に、縁が崩れた穴が複数ある。中央付近の穴の一つは右側に横長に広がっており、通行時に避けにくい。穴に乗り入れると、二輪車の転倒によるけがや車両の損傷につながるおそれがある。",
+    "unknown": [
+     "穴の正確な深さと幅"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 4,
+    "impact": 3,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_holes_water.jpg",
+  "expected": [
+   "S"
+  ],
+  "rank": "A",
+  "seconds": 7.1,
+  "gap": 1,
+  "category_ok": true,
+  "detail": {
+   "rank": "A",
+   "score": 6,
+   "look": {
+    "category": "road",
+    "facts": [
+     "車道の左端に、泥水がたまった穴がいくつもある。",
+     "穴の周りは舗装が崩れ、砂利が露出している。",
+     "穴は未舗装の路肩に沿って並んでいる。"
+    ]
+   },
+   "judgement": {
+    "reason": "車道の左端に沿って泥水のたまった穴が複数あり、周囲の舗装が崩れて砂利が露出している。傷みは車道の端にあり、目視で避けられるが、穴に入ると自転車などが転倒してけがをしたり、車両が損傷したりするおそれがある。がけからの落石や、斜面の新しい亀裂・湧き水は確認できない。",
+    "unknown": [
+     "穴の深さと幅",
+     "泥水に隠れた穴の底や縁の状態"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 2,
+    "impact": 3,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_crack_net.jpg",
+  "expected": [
+   "A",
+   "B"
+  ],
+  "rank": "S",
+  "seconds": 9.3,
+  "gap": 1,
+  "category_ok": true,
+  "detail": {
+   "rank": "S",
+   "score": 9,
+   "look": {
+    "category": "road",
+    "facts": [
+     "写真中央のアスファルト路面に、網目状のひび割れが広がっています。",
+     "一部のひびは写真の右端まで伸びています。"
+    ]
+   },
+   "judgement": {
+    "reason": "アスファルト路面に網目状のひび割れが広がり、一部は写真の右端まで伸びています。通行範囲にかかっているとみなし、気づかずに通ると転倒してけがをするおそれがあると判断しました。避難が必要となる斜面の異常は写真では確認できません。",
+    "unknown": [
+     "ひび割れの深さと幅",
+     "道路全体に対するひび割れの位置と広がり",
+     "ひび割れに沿った段差の有無"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 3,
+    "impact": 3,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_crack_patch.jpg",
+  "expected": [
+   "A",
+   "B"
+  ],
+  "rank": "S",
+  "seconds": 6.0,
+  "gap": 1,
+  "category_ok": true,
+  "detail": {
+   "rank": "S",
+   "score": 12,
+   "look": {
+    "category": "road",
+    "facts": [
+     "車道のアスファルトに四角い補修跡が点在しています。",
+     "白い中央線の右側にある手前の補修跡には、網目状のひびが広がっています。",
+     "補修跡の周りも表面が荒れ、細かいひびが見えます。"
+    ]
+   },
+   "judgement": {
+    "reason": "中央線の右側にある手前の補修跡に網目状のひびが広がり、周囲の舗装も荒れている。車線の中央付近にかかるため避けにくく、自転車や二輪車が通過する際にバランスを崩して転倒し、けがをするおそれがある。がけからの落石や斜面の新しい亀裂、湧き水は見られない。",
+    "unknown": [
+     "ひびの深さと幅",
+     "補修跡と周囲の舗装との段差の有無"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 4,
+    "impact": 3,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_rockfall.jpg",
+  "expected": [
+   "SS",
+   "S"
+  ],
+  "rank": "SS",
+  "seconds": 6.7,
+  "gap": 0,
+  "category_ok": true,
+  "detail": {
+   "rank": "SS",
+   "score": 16,
+   "look": {
+    "category": "rock",
+    "facts": [
+     "大きな岩が車道の左側をふさいでいる。",
+     "道路左側の岩壁の根元に割れた岩が重なっている。",
+     "小さな岩片も路肩から車道にかけて散らばっている。"
+    ]
+   },
+   "judgement": {
+    "reason": "大きな落石が左側車線の通行をふさぎ、避けにくい。車が岩に衝突すれば大けがや死亡につながるおそれがある。岩壁の根元から車道にかけて小さな岩片も落ちているため、避難が必要と判断する。",
+    "unknown": [
+     "落石が今も続いているか",
+     "岩壁に新しい亀裂や湧き水があるか",
+     "残りの車道を安全に通行できるか"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 4,
+    "impact": 4,
+    "evacuate": true
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_tree_path.jpg",
+  "expected": [
+   "S",
+   "A"
+  ],
+  "rank": "SS",
+  "seconds": 4.6,
+  "gap": 1,
+  "category_ok": true,
+  "detail": {
+   "rank": "SS",
+   "score": 16,
+   "look": {
+    "category": "tree",
+    "facts": [
+     "太い木が斜面から倒れている。",
+     "倒れた幹が土の歩道を斜めに横切っている。"
+    ]
+   },
+   "judgement": {
+    "reason": "太い倒木が土の歩道を斜めに横切り、避けにくい。乗り越えたり斜面側に回り込んだりすると、転倒や転落で大けがをするおそれがある。小石の落下、新しい亀裂、湧き水は確認できない。",
+    "unknown": [
+     "倒木が安定しているか",
+     "安全に迂回できるか"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 4,
+    "impact": 4,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_manhole_ok.jpg",
+  "expected": [
+   "なし"
+  ],
+  "rank": "なし",
+  "seconds": 6.2,
+  "gap": 0,
+  "category_ok": true,
+  "detail": {
+   "rank": "なし",
+   "score": 1,
+   "look": {
+    "category": "cover",
+    "facts": [
+     "丸い金属製のマンホールのふたが、石畳と平らな敷石の境目にある。",
+     "ふたに目立つ割れや欠けは見えない。",
+     "ふたの縁と周囲の石のすき間に草が生えている。"
+    ]
+   },
+   "judgement": {
+    "reason": "マンホールのふたに目立つ割れや欠けはなく、縁や敷石のすき間に生えた草も通行を妨げるほどではありません。明確な傷みや障害物が見えないため、ランク付けの対象外です。",
+    "unknown": [
+     "ふたと周囲の敷石の段差の有無",
+     "ふたのがたつきの有無"
+    ],
+    "evidence": [],
+    "status": "no_damage",
+    "likelihood": 1,
+    "impact": 1,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_name_fallen.jpg",
+  "expected": [
+   "B",
+   "C"
+  ],
+  "rank": "B",
+  "seconds": 4.5,
+  "gap": 0,
+  "category_ok": true,
+  "detail": {
+   "rank": "B",
+   "score": 4,
+   "look": {
+    "category": "sign",
+    "facts": [
+     "道路名の標識板が斜めに傾いている。",
+     "標識板の片端が草地に接している。",
+     "標識は道路脇の金網フェンス沿いにある。"
+    ]
+   },
+   "judgement": {
+    "reason": "道路脇の金網フェンス沿いで道路名標識が傾き、片端が草地に接している。道路脇にあるため likelihood は2とした。見落とすと道に迷うおそれがあるため impact は2とした。避難が必要な斜面の異変は確認できない。",
+    "unknown": [
+     "通行する位置からの標識の見え方",
+     "標識の固定状態"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 2,
+    "impact": 2,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_name_broken.jpg",
+  "expected": [
+   "B",
+   "C"
+  ],
+  "rank": "A",
+  "seconds": 5.6,
+  "gap": 1,
+  "category_ok": true,
+  "detail": {
+   "rank": "A",
+   "score": 6,
+   "look": {
+    "category": "sign",
+    "facts": [
+     "白い横長の標識が草むらの中にあります。",
+     "草やつるが標識の一部を覆い、文字の一部が見えません。",
+     "車道や歩道は写真に写っていません。"
+    ]
+   },
+   "judgement": {
+    "reason": "草やつるが標識の文字の一部を覆っています。車道や歩道は写っていませんが、標識と文字を隠す草やつるが確認できるため、判定は保留しません。通行者が表示を見落とすおそれがあり、読み取れないことで道に迷う可能性があります。避難が必要となる斜面の異常は確認できません。",
+    "unknown": [
+     "標識の全文と用途",
+     "車道や歩道からの位置関係と、通行者からの見え方"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 3,
+    "impact": 2,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ },
+ {
+  "file": "new_hole_rough.jpg",
+  "expected": [
+   "S",
+   "A"
+  ],
+  "rank": "S",
+  "seconds": 4.8,
+  "gap": 0,
+  "category_ok": true,
+  "detail": {
+   "rank": "S",
+   "score": 12,
+   "look": {
+    "category": "road",
+    "facts": [
+     "道路の中央付近に、舗装が欠けてできた穴があります。",
+     "穴の中には砂利が露出しています。",
+     "穴の周囲から手前にかけて、路面にひびが広がっています。"
+    ]
+   },
+   "judgement": {
+    "reason": "道路の中央付近に舗装が欠けた穴があり、砂利が露出し、周囲にもひびが広がっています。通行時に避けにくく、穴に乗り上げると自転車や二輪車の転倒によるけがや、車両の損傷につながるおそれがあります。がけからの落石や、斜面の新しい亀裂・湧き水は確認できません。",
+    "unknown": [
+     "穴の正確な深さと幅",
+     "穴を避けて通れる路面の幅"
+    ],
+    "evidence": [],
+    "status": "damaged",
+    "likelihood": 4,
+    "impact": 3,
+    "evacuate": false
+   },
+   "sources": [],
+   "bad_ids": []
+  }
+ }
+]
